@@ -63,13 +63,34 @@ def install_file(src, dst):
         raise FileExistsError(f"Preserving existing file: {dst}")
     shutil.copy2(src, dst)
 
+def install_parts(src, dst):
+    info = json.loads(src.read_text())
+    if info.get("format") != "split-npz":
+        raise ValueError(f"Unknown asset format: {src}")
+    pieces = []
+    for name in info["parts"]:
+        path = Path(name)
+        if path.name != name:
+            raise ValueError(f"Invalid asset part: {name}")
+        pieces.append((src.parent / name).read_bytes())
+    data = b"".join(pieces)
+    if len(data) != info["bytes"] or hashlib.sha256(data).hexdigest() != info["sha256"]:
+        raise ValueError(f"Incomplete or damaged case asset: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        if digest(dst) == info["sha256"]:
+            return
+        raise FileExistsError(f"Preserving existing file: {dst}")
+    dst.write_bytes(data)
+
 
 def initialize(paths):
     if paths.workspace in (REPO, paths.seed_workspace, paths.seed_camera_project):
         raise ValueError("Use a separate working directory, not the repository or a seed-data directory.")
     paths.workspace.mkdir(parents=True, exist_ok=True)
     for item in manifest():
-        install_file(REPO / item["file"], paths.workspace / item["workspace_path"])
+        installer = install_parts if item.get("format") == "split-npz" else install_file
+        installer(REPO / item["file"], paths.workspace / item["workspace_path"])
     for name in [
         "outputs/NAC_ShadowCam_supplement/preprocessing",
         "outputs/NAC_ShadowCam_supplement/initial_cubs",

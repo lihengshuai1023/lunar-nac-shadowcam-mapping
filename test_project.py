@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -81,6 +82,13 @@ class ProjectBehaviorTests(unittest.TestCase):
         self.config.write_text("[runtime]\nprojection_workers=0\n")
         with self.assertRaisesRegex(ValueError, "positive"):
             ProjectPaths(self.config)
+
+    def test_split_reference_weight_restores_a_valid_numpy_archive(self):
+        self.quiet(run.initialize, self.paths)
+        asset = self.paths.workspace / "work/seam_revision/blend_300.npz"
+        with zipfile.ZipFile(asset) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertIn("weight.npy", archive.namelist())
 
 
 if __name__ == "__main__":

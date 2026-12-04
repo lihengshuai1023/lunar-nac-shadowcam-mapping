@@ -90,7 +90,7 @@
 | [case_rim_mask_2m.tif](programs/case_rim_mask_2m.tif) | 10 km参考实验的选片资料、检查区域或局部融合参数。 | `outputs/NAC_ShadowCam_rim_coverage/rim_check_mask_2m.tif` |
 | [case_rim_diagnosis.json](programs/case_rim_diagnosis.json) | 10 km参考实验的选片资料、检查区域或局部融合参数。 | `outputs/NAC_ShadowCam_rim_coverage/rim_diagnosis.json` |
 | [case_detail_affine.json](programs/case_detail_affine.json) | 10 km参考实验的选片资料、检查区域或局部融合参数。 | `work/seam_revision/screenshot_affine.json` |
-| [case_blend_weight_300m.npz](programs/case_blend_weight_300m.npz) | 10 km参考实验的选片资料、检查区域或局部融合参数。 | `work/seam_revision/blend_300.npz` |
+| [case_blend_weight_300m.parts.json](programs/case_blend_weight_300m.parts.json) | 10 km参考实验的选片资料、检查区域或局部融合参数。 | `work/seam_revision/blend_300.npz` |
 
 ## 辅助程序的前置关系
 

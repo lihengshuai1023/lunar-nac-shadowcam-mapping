@@ -336,11 +336,12 @@
     "source_sha256": "b280ca605729b76226f2bcc54659428b63d4caebd95d7ea77970f3004070aca0"
   },
   {
-    "file": "programs/case_blend_weight_300m.npz",
+    "file": "programs/case_blend_weight_300m.parts.json",
     "workspace_path": "work/seam_revision/blend_300.npz",
     "group": "案例参数",
     "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
-    "source_sha256": "20c09db32f1d8f8d39187095def5605f6abe9b3ffee9fa3109e6ad05cca0eee0"
+    "source_sha256": "20c09db32f1d8f8d39187095def5605f6abe9b3ffee9fa3109e6ad05cca0eee0",
+    "format": "split-npz"
   },
   {
     "file": "programs/project_reference_dom_2m.py",

@@ -70,8 +70,10 @@ isisdata/
 | `case_rim_mask_2m.tif` | `outputs/NAC_ShadowCam_rim_coverage/rim_check_mask_2m.tif` | 坑缘检查区域 |
 | `case_rim_diagnosis.json` | `outputs/NAC_ShadowCam_rim_coverage/rim_diagnosis.json` | 区域定位矩阵和覆盖诊断 |
 | `case_detail_affine.json` | `work/seam_revision/screenshot_affine.json` | 局部截图到地图的变换 |
-| `case_blend_weight_300m.npz` | `work/seam_revision/blend_300.npz` | 本案例局部融合权重 |
+| `case_blend_weight_300m.parts.json` | `work/seam_revision/blend_300.npz` | 本案例局部融合权重 |
 
 这些参数对应固定的月球南极10 km区域。更换地区时，重新生成掩膜和权重。诊断截图由配置提供；主镶嵌在未提供坑缘截图时跳过截图对比图生成。
 
 NAC投影定义应先与产品资料核对。参考案例使用南极立体投影、中央经线0°、月球球半径1737400 m，具体格网见 [EXPERIMENT.md](EXPERIMENT.md)。
+
+融合权重按分片保存，`init` 会核对指纹并自动还原为 `blend_300.npz`。
