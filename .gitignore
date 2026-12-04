@@ -1,0 +1,22 @@
+config.toml
+config.local.toml
+workspace/
+inputs/
+published/
+exports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+*.cub
+*.h5
+*.net
+*.pvl
+*.npy
+*.tif
+*.tiff
+*.npz
+# The small reference-case mask and blend weight are intentional fixtures.
+!programs/case_rim_mask_2m.tif
+!programs/case_blend_weight_300m.npz

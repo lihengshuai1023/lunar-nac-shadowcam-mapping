@@ -1,0 +1,26 @@
+# Copy to config.toml; paths are relative to this file unless absolute.
+# Paths containing spaces or Chinese characters are supported.
+[paths]
+workspace = "workspace"
+seed_workspace = "inputs/seed_workspace"
+seed_camera_project = "inputs/seed_camera_project"
+raw_cubes = "inputs/calibrated_cubes"
+seed_doms = "inputs/seed_doms_10m"
+nac_dom = "inputs/region10km_DOM_1m_float32.tif"
+# Change these to the installed ISIS environment and its data directory.
+isis_root = "/opt/conda/envs/lunar-mapping"
+isis_data = "/data/isisdata"
+publish_dir = "workspace/published"
+export_dir = "workspace/exports"
+rim_screenshot = "inputs/rim.png"
+detail_screenshot = "inputs/detail.png"
+catalog = "inputs/shadowcam_observations.csv"
+boundary = "inputs/study_boundary.shp"
+data_volume = "inputs"
+font = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+
+[runtime]
+# The included case uses 8 input CUBs, 7 accepted additions, and 23 seed scenes.
+profile_input_scenes = 8
+# Each full-frame projection can consume substantial memory.
+projection_workers = 2

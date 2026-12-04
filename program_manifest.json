@@ -1,0 +1,353 @@
+[
+  {
+    "file": "programs/prepare_shadowcam.py",
+    "workspace_path": "work/official_rim_search/prepare_supplement.py",
+    "group": "预处理",
+    "purpose": "校正CUB清理、按拍摄时间选择SPICE核、加载LOLA形状模型。",
+    "source_sha256": "7a4d2d3cd47b3e50a705193eaec29e01bceb76eac238e76b2b5d3671399327a8"
+  },
+  {
+    "file": "programs/project_matching_maps.py",
+    "workspace_path": "work/official_rim_search/project_matching.py",
+    "group": "预处理",
+    "purpose": "统一4 m匹配格网，cam2map投影并导出GeoTIFF。",
+    "source_sha256": "3d253ecef79ffcc6303deef2a12b865b4383f0c4d912e51d9fba54eb96e48202"
+  },
+  {
+    "file": "programs/match_shadowcam_features.py",
+    "workspace_path": "work/supplement/build_matches.py",
+    "group": "主流程",
+    "purpose": "SIFT和FLANN匹配、RANSAC筛选、相关精化与轨迹合并。",
+    "source_sha256": "0584291e00431781836a159f51ee284fda828a0566b54754b49d2c09536e9d6b"
+  },
+  {
+    "file": "programs/merge_tracks_with_nac.py",
+    "workspace_path": "work/supplement/augment_coarse.py",
+    "group": "主流程",
+    "purpose": "10 m粗匹配、NAC对应点与多景轨迹整理。",
+    "source_sha256": "9134c48f520cbde24e9c8baa9f46d912e620b10fc6775a2f2f38d8593b38ee65"
+  },
+  {
+    "file": "programs/build_control_network.py",
+    "workspace_path": "work/supplement/create_network.py",
+    "group": "主流程",
+    "purpose": "反算Sample/Line，写入NAC三维先验及权重，生成PVL控制网。",
+    "source_sha256": "702dca7f1e4107b304114a6662020cdd3fc5a3174c87d8e4f441c0bf3ff7d59f"
+  },
+  {
+    "file": "programs/solve_bundle.sh",
+    "workspace_path": "work/supplement/solve.sh",
+    "group": "主流程",
+    "purpose": "控制网转换及jigsaw平差，输出网络、残差和H5。",
+    "source_sha256": "77462fb26f3a128a1294b524e1df8e7ec7a0c8a8ef4532fe123f36133dd0db2f"
+  },
+  {
+    "file": "programs/filter_bundle_outliers.py",
+    "workspace_path": "work/supplement/filter_trial.py",
+    "group": "主流程",
+    "purpose": "筛除超过1.5像元的景间量测及量测不足的点。",
+    "source_sha256": "e0d304b513a68dda515d42390db40f76e0425af887c4ad2883346abfb63ab128"
+  },
+  {
+    "file": "programs/evaluate_bundle.py",
+    "workspace_path": "work/supplement/evaluate_final.py",
+    "group": "主流程",
+    "purpose": "量测残差、独立NAC检查位置和DOM位置统计。",
+    "source_sha256": "47829d76bac9e0e0772b73be634d08b1d433b1eb19e3f03bfe3b37e4fea0c87b"
+  },
+  {
+    "file": "programs/project_shadowcam_dom.py",
+    "workspace_path": "work/supplement/project_final.py",
+    "group": "主流程",
+    "purpose": "改正相机逐景生成2 m DOM，检查窗口边缘并补齐统一格网。",
+    "source_sha256": "8b8660cdcdc73e7c8a6fae3bd4b3c9faecbf86ee011bb43c32f3f91ac94742f4"
+  },
+  {
+    "file": "programs/mosaic_nac_shadowcam.py",
+    "workspace_path": "work/supplement/mosaic_final.py",
+    "group": "主流程",
+    "purpose": "像元质量筛选、照明归一化、来源选择、150 m羽化与覆盖统计。",
+    "source_sha256": "e431c70976eb1de045f0a5ac3730e2ae9b2775d8bb41087bdcc94e54a40e5a07"
+  },
+  {
+    "file": "programs/blend_rim_details.py",
+    "workspace_path": "work/seam_revision/final_blend.py",
+    "group": "主流程",
+    "purpose": "M056/M060局部细节融合，保存替换比例及来源。",
+    "source_sha256": "81e34d7eef83751b34230f654f32f9c7fc9b0b1d0796fa86de39587e6e933f66"
+  },
+  {
+    "file": "programs/enhance_dom_clarity.py",
+    "workspace_path": "work/clarity/optimize.py",
+    "group": "主流程",
+    "purpose": "有界多尺度增强，输出2 m及保留NAC细节的1 m格网影像。",
+    "source_sha256": "f77f5f32a495c77bb556d072e92c340f1e6d26a8102db3cb36a5d5df85b86113"
+  },
+  {
+    "file": "programs/map_back.cpp",
+    "workspace_path": "work/supplement/map_back.cpp",
+    "group": "几何工具",
+    "purpose": "南极地图XY转换到ISIS相机Sample/Line及月面XYZ。",
+    "source_sha256": "03bee1446c873c8d975a3c877b15f98af4c771f7b565ef1a592e6b5196cc048b"
+  },
+  {
+    "file": "programs/fetch_official_previews.py",
+    "workspace_path": "work/official_rim_search/fetch_previews.py",
+    "group": "选片",
+    "purpose": "按官方URL读取地图预览裁片并获取PDS XML标签。",
+    "source_sha256": "ae7f26f73182f841e5bc860a837d785f13e53b6ac41fbfcac01583d5ab7dcae6"
+  },
+  {
+    "file": "programs/analyze_official_previews.py",
+    "workspace_path": "work/official_rim_search/analyze_previews.py",
+    "group": "选片",
+    "purpose": "候选影像覆盖与局部预览比较。",
+    "source_sha256": "b2655462e0d28e00cdb685ffa3e7fedc632d282b1addf5f39a22cc6c45695252"
+  },
+  {
+    "file": "programs/locate_rim_from_screenshot.py",
+    "workspace_path": "work/rim_coverage/locate_and_check.py",
+    "group": "诊断",
+    "purpose": "把截图定位到地图，创建坑缘检查掩膜并统计覆盖。",
+    "source_sha256": "e89748bdd8d1c3f5c159ca314173d138fd0e1947bcc89f752c205455201e7ab3"
+  },
+  {
+    "file": "programs/rank_shadowcam_catalog.py",
+    "workspace_path": "work/rim_coverage/rank_catalog.py",
+    "group": "选片",
+    "purpose": "按缺口覆盖、质量、观测角和光照方向筛选官方目录。",
+    "source_sha256": "11f8fc73804ec8bd65eaaf24702d80e9f219db9d31f81c4da04a3e21e723f074"
+  },
+  {
+    "file": "programs/screen_local_cubes.py",
+    "workspace_path": "work/rim_coverage/screen_local_cubes.py",
+    "group": "选片",
+    "purpose": "本地CUB快速投影及覆盖检查。",
+    "source_sha256": "0beb524618c03470bebd547e586dd24b011da1e48c975eda2b9ef5871dd7d0e5"
+  },
+  {
+    "file": "programs/check_rim_registration.py",
+    "workspace_path": "work/rim_coverage/check_registration.py",
+    "group": "诊断",
+    "purpose": "局部匹配检查NAC与ShadowCam的几何吻合。",
+    "source_sha256": "90c63a551d09a788ed85a53320cf22ff9f40d1c4ee4c5731ffe1b2adcc6a77db"
+  },
+  {
+    "file": "programs/diagnose_rim_sources.py",
+    "workspace_path": "work/seam_revision/diagnose.py",
+    "group": "诊断",
+    "purpose": "定位接缝截图，比较各单景在问题区域的清晰度和亮度。",
+    "source_sha256": "2bec1d1d9c6aeb73c1e65e7b8ea9858b2e32ebd3e548e0a2db40777dd485df2d"
+  },
+  {
+    "file": "programs/compare_rim_sources.py",
+    "workspace_path": "work/seam_revision/test_sources.py",
+    "group": "诊断",
+    "purpose": "估计候选来源的照明场、纹理和过曝距离，保存缓存。",
+    "source_sha256": "1024c17eec939264d0ce0319ebeb95811098a6ea7fb5850aa09b294f15cc636e"
+  },
+  {
+    "file": "programs/build_rim_blend_weights.py",
+    "workspace_path": "work/seam_revision/test_blend.py",
+    "group": "诊断",
+    "purpose": "比较150/300/450/600 m过渡区域，生成局部替换权重。",
+    "source_sha256": "4fd23bee4fc004aee67e2a24bd460da33e61f4b88e418b48c4dbbac3a518466b"
+  },
+  {
+    "file": "programs/compare_blend_weights.py",
+    "workspace_path": "work/seam_revision/view_blend.py",
+    "group": "诊断",
+    "purpose": "查看各过渡宽度的局部效果。",
+    "source_sha256": "3a5eaa32c3f3d0b6dd8c20a5072e2bde31a6b343373628c604c0490b432fc6db"
+  },
+  {
+    "file": "programs/compare_rim_tones.py",
+    "workspace_path": "work/supplement/test_rim_tone.py",
+    "group": "诊断",
+    "purpose": "比较坑缘照明归一化设置。",
+    "source_sha256": "a834132f4d8a8fdd58de26e7c3a80cf4bab74b6028220922c883b89d908ee88d"
+  },
+  {
+    "file": "programs/prepare_nac_reference.py",
+    "workspace_path": "work/nac_auto_example/prepare_inputs.py",
+    "group": "参考网",
+    "purpose": "准备NAC参考图及23景匹配影像，读取基础控制网。",
+    "source_sha256": "f3d1733657500a9a1fbe4062c8c7b4dc18d7d2de6e5eb2aba18177a48ae92b7f"
+  },
+  {
+    "file": "programs/match_nac_control_points.py",
+    "workspace_path": "work/nac_auto_example/match_and_build.py",
+    "group": "参考网",
+    "purpose": "自动匹配NAC参考点、留出检查点，构建NAC约束控制网。",
+    "source_sha256": "59e31b88c41841cda7bfd98b79b9913e83a654d59eeb06d9eca4b9dbf7340fc7"
+  },
+  {
+    "file": "programs/solve_reference_bundle.sh",
+    "workspace_path": "work/nac_auto_example/solve.sh",
+    "group": "参考网",
+    "purpose": "内部平差与NAC约束平差方案。",
+    "source_sha256": "c183413f6ba8c2fa06155a9e28852a294fedd51f52fc0dcc6ef007ca211e2a24"
+  },
+  {
+    "file": "programs/evaluate_reference_bundle.py",
+    "workspace_path": "work/nac_auto_example/evaluate.py",
+    "group": "参考网",
+    "purpose": "基础NAC约束控制网与内部网的结果比较。",
+    "source_sha256": "f1f6047fcf6a5bd245ebd3475e70f81ff6185ca4fad749d3f1f2859b1e724352"
+  },
+  {
+    "file": "programs/project_two_scene_example.py",
+    "workspace_path": "work/nac_auto_example/project_example.py",
+    "group": "参考网",
+    "purpose": "两景相机改正工作副本及10 m检查投影。",
+    "source_sha256": "1ed760c10ce472f6a01cff4faecba0a38b7fe32d156141552dc62ace173e506b"
+  },
+  {
+    "file": "programs/visualize_reference_matches.py",
+    "workspace_path": "work/nac_auto_example/visualize.py",
+    "group": "参考网",
+    "purpose": "绘制NAC自动匹配控制点和检查点示意。",
+    "source_sha256": "4587a588bf0905e146824e7f4591e5ec5bf5095dd44a3c448a27a2059bf3b23b"
+  },
+  {
+    "file": "programs/project_seed_dom.py",
+    "workspace_path": "work/nac_mosaic/project_all23.py",
+    "group": "参考网",
+    "purpose": "23景相机工作副本改正与2 m DOM生成。",
+    "source_sha256": "cb9f7c93b867a31c8183ded9e7ef7f757c5a32d618503b9740c7ce4eca16232d"
+  },
+  {
+    "file": "programs/mosaic_seed_dom.py",
+    "workspace_path": "work/nac_mosaic/mosaic_all23.py",
+    "group": "参考网",
+    "purpose": "23景与NAC的加权镶嵌及覆盖、来源统计。",
+    "source_sha256": "24659f42894cfb1ab75e528f2f2128cc1ef49b00770df0b02833d47badcddbc0"
+  },
+  {
+    "file": "programs/mosaic_two_scenes.py",
+    "workspace_path": "work/nac_mosaic/build_mosaic.py",
+    "group": "参考网",
+    "purpose": "两景DOM和NAC的试验融合。",
+    "source_sha256": "add7a6498bbfe4080765fd40b29407224171395934204f6999bee180ea4dde2c"
+  },
+  {
+    "file": "programs/prototype_dom_fusion.py",
+    "workspace_path": "work/nac_mosaic/prototype.py",
+    "group": "参考网",
+    "purpose": "小尺寸亮度与羽化融合示例。",
+    "source_sha256": "bd8e273628aefaa756f0177a42c00ff341e5924aa1ae89a484b85192549428ef"
+  },
+  {
+    "file": "programs/prepare_registration_check.py",
+    "workspace_path": "work/registration_check/prepare.py",
+    "group": "诊断",
+    "purpose": "准备NAC与ShadowCam配准检查数据。",
+    "source_sha256": "ff9fb1e1f8278811bcc628eac90f7e4d2755fbcfe99371f3b2d442e9975029a7"
+  },
+  {
+    "file": "programs/probe_registration_correlation.py",
+    "workspace_path": "work/registration_check/correlation_probe.py",
+    "group": "诊断",
+    "purpose": "局部相关检查纹理位移。",
+    "source_sha256": "e14fa61dd6fa9e626a250dfcafdf701e41cee62291fbcb851389c2f6777b7289"
+  },
+  {
+    "file": "programs/refine_registration_probe.py",
+    "workspace_path": "work/registration_check/refine_probe.py",
+    "group": "诊断",
+    "purpose": "进一步精化局部相关位移。",
+    "source_sha256": "bab6d8070d3e6f1f49126ab3abd92a0989ee2ba07faaf466bfec351f93fd3652"
+  },
+  {
+    "file": "programs/build_registration_trial.py",
+    "workspace_path": "work/registration_check/build_trial.py",
+    "group": "诊断",
+    "purpose": "对比坐标定义与局部几何偏移。",
+    "source_sha256": "fae36aa2e0a56b2fb654110e4f89516472b27222333297da4f21e0bd81d8df1c"
+  },
+  {
+    "file": "programs/inventory_local_rasters.py",
+    "workspace_path": "work/registration_check/inventory_volume.py",
+    "group": "诊断",
+    "purpose": "列出配置数据目录中的栅格与投影信息。",
+    "source_sha256": "29e52c1abcfc76e48e2346251b3b7065012b4be5953a8c5fc8f5c7db8bed79cc"
+  },
+  {
+    "file": "programs/check_raster_products.py",
+    "workspace_path": "work/registration_check/check_final_products.py",
+    "group": "诊断",
+    "purpose": "检查配置数据目录内成果的格网及有效值。",
+    "source_sha256": "77b0c6056da2f5b7d82aef739ea86943cc5924df6ed6d129fccde241ee242c6f"
+  },
+  {
+    "file": "programs/export_mapping_results.py",
+    "workspace_path": "work/supplement/publish_final.py",
+    "group": "归档",
+    "purpose": "汇总30景DOM、控制网、质量记录及相关程序。",
+    "source_sha256": "a739c5ec006f5f2cb62c92e02d97439ce8f588858fb0a3309a74de7182373d39"
+  },
+  {
+    "file": "programs/export_blend_results.py",
+    "workspace_path": "work/seam_revision/publish_revision.py",
+    "group": "归档",
+    "purpose": "汇总局部融合、来源和权重成果。",
+    "source_sha256": "b4b2cf34c7febbaca56253c7f7b96ab3bcf5e729434a325ab110ff4079c71acd"
+  },
+  {
+    "file": "programs/export_clarity_results.py",
+    "workspace_path": "work/clarity/archive.py",
+    "group": "归档",
+    "purpose": "汇总清晰度处理成果、NAC细节图和检查结果。",
+    "source_sha256": "d7512a80fdb6638209f6665eb2ab1f628ab9f6fa15b28c4fa8200ed064e05ede"
+  },
+  {
+    "file": "programs/image_rays.cpp",
+    "workspace_path": "work/supplement/image_rays.cpp",
+    "group": "几何工具",
+    "purpose": "ISIS相机像元对应的月面交点及航天器位置，供DOM独立检查使用。",
+    "source_sha256": "537a6500bcaef4efea4d8352282c4318e252746de27634b6a4dd0324b4b93930"
+  },
+  {
+    "file": "programs/case_official_candidates.json",
+    "workspace_path": "outputs/NAC_ShadowCam_official_candidates/initial_candidates.json",
+    "group": "案例参数",
+    "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
+    "source_sha256": "9bbb5d0056b8535bd58006044e32c3f768c6c34d32f48fdf6ccc54d32d886667"
+  },
+  {
+    "file": "programs/case_rim_mask_2m.tif",
+    "workspace_path": "outputs/NAC_ShadowCam_rim_coverage/rim_check_mask_2m.tif",
+    "group": "案例参数",
+    "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
+    "source_sha256": "f9d7679891f9ee4f5dcfd053cc83028fb8f6a8a2b3ffebc0b6d8cf9012b17a7c"
+  },
+  {
+    "file": "programs/case_rim_diagnosis.json",
+    "workspace_path": "outputs/NAC_ShadowCam_rim_coverage/rim_diagnosis.json",
+    "group": "案例参数",
+    "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
+    "source_sha256": "208e66e1f92b62d934fe38f4f13775101841497fbe288f56d3ec3e2dac4828b1"
+  },
+  {
+    "file": "programs/case_detail_affine.json",
+    "workspace_path": "work/seam_revision/screenshot_affine.json",
+    "group": "案例参数",
+    "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
+    "source_sha256": "b280ca605729b76226f2bcc54659428b63d4caebd95d7ea77970f3004070aca0"
+  },
+  {
+    "file": "programs/case_blend_weight_300m.npz",
+    "workspace_path": "work/seam_revision/blend_300.npz",
+    "group": "案例参数",
+    "purpose": "10 km参考实验的选片资料、检查区域或局部融合参数。",
+    "source_sha256": "20c09db32f1d8f8d39187095def5605f6abe9b3ffee9fa3109e6ad05cca0eee0"
+  },
+  {
+    "file": "programs/project_reference_dom_2m.py",
+    "workspace_path": "work/nac_auto_example/project_reference_dom_2m.py",
+    "group": "参考网",
+    "purpose": "补全两景2 m DOM和2 m NAC参考的生成步骤，供23景投影与镶嵌使用。",
+    "source_sha256": "41c6fa01c81b82dfc3fbee87a940d20b11fe0e91d17a450ff55344fbc163b16c",
+    "origin": "packaged from the experiment cam2map/GDAL procedure"
+  }
+]

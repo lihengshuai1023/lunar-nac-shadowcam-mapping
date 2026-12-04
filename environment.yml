@@ -1,0 +1,15 @@
+name: lunar-mapping
+channels:
+  - nasa-ames-stereo-pipeline
+  - conda-forge
+dependencies:
+  - python=3.13
+  - isis=10.0.0
+  - gdal=3.12
+  - opencv=4.12
+  - numpy>=2.0
+  - pillow>=11
+  - pvl=1.3
+  - matplotlib
+  - cxx-compiler
+  - qt6-main
