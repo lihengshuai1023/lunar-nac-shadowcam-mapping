@@ -1,6 +1,6 @@
 # NAC 与 ShadowCam 月球极区联合制图工具
 
-**lunar-nac-shadowcam-mapping** 保存月球南极 NAC 参考约束、ShadowCam 自动匹配、jigsaw 平差、正射镶嵌及细节处理程序。按处理步骤命名，方便回查和继续使用。
+**lunar-nac-shadowcam-mapping** 保存月球南极 NAC 参考约束、ShadowCam 自动匹配、jigsaw 平差、正射镶嵌及细节处理程序。源码集中在仓库根目录，按处理步骤命名，方便回查和继续使用。
 
 NAC 提供受光区纹理和地图参考位置；ShadowCam 提供暗区影像。程序先在匹配和控制网中建立位置联系，调整 ShadowCam 相机，再生成 DOM，与 NAC 完成亮度协调和拼接。
 
@@ -65,17 +65,17 @@ python run.py run enhance
 
 | 阶段 | 程序 | 得到什么 |
 | --- | --- | --- |
-| 预处理 | [prepare_shadowcam.py](programs/prepare_shadowcam.py) | 清理像元、关联拍摄信息的 CUB |
-| 地图匹配图 | [project_matching_maps.py](programs/project_matching_maps.py) | 统一格网的 4 m 地图影像 |
-| 自动匹配 | [match_shadowcam_features.py](programs/match_shadowcam_features.py) | 景间对应及轨迹 |
-| NAC参考与轨迹整理 | [merge_tracks_with_nac.py](programs/merge_tracks_with_nac.py) | 多景轨迹、NAC对应点 |
-| 建网 | [build_control_network.py](programs/build_control_network.py) | 带NAC先验位置和权重的控制网 |
-| 平差 | [solve_bundle.sh](programs/solve_bundle.sh) | jigsaw网络、残差、相机改正H5 |
-| 异常量测处理 | [filter_bundle_outliers.py](programs/filter_bundle_outliers.py) | 筛选后的控制网 |
-| 正射 | [project_shadowcam_dom.py](programs/project_shadowcam_dom.py) | 30景独立2 m DOM |
-| 镶嵌 | [mosaic_nac_shadowcam.py](programs/mosaic_nac_shadowcam.py) | 联合DOM、覆盖及来源图 |
-| 局部融合 | [blend_rim_details.py](programs/blend_rim_details.py) | 坡面细节和连续接缝 |
-| 清晰度 | [enhance_dom_clarity.py](programs/enhance_dom_clarity.py) | 2 m增强图及保留NAC细节的1 m格网图 |
+| 预处理 | [prepare_shadowcam.py](prepare_shadowcam.py) | 清理像元、关联拍摄信息的 CUB |
+| 地图匹配图 | [project_matching_maps.py](project_matching_maps.py) | 统一格网的 4 m 地图影像 |
+| 自动匹配 | [match_shadowcam_features.py](match_shadowcam_features.py) | 景间对应及轨迹 |
+| NAC参考与轨迹整理 | [merge_tracks_with_nac.py](merge_tracks_with_nac.py) | 多景轨迹、NAC对应点 |
+| 建网 | [build_control_network.py](build_control_network.py) | 带NAC先验位置和权重的控制网 |
+| 平差 | [solve_bundle.sh](solve_bundle.sh) | jigsaw网络、残差、相机改正H5 |
+| 异常量测处理 | [filter_bundle_outliers.py](filter_bundle_outliers.py) | 筛选后的控制网 |
+| 正射 | [project_shadowcam_dom.py](project_shadowcam_dom.py) | 30景独立2 m DOM |
+| 镶嵌 | [mosaic_nac_shadowcam.py](mosaic_nac_shadowcam.py) | 联合DOM、覆盖及来源图 |
+| 局部融合 | [blend_rim_details.py](blend_rim_details.py) | 坡面细节和连续接缝 |
+| 清晰度 | [enhance_dom_clarity.py](enhance_dom_clarity.py) | 2 m增强图及保留NAC细节的1 m格网图 |
 
 ## 输出位置
 

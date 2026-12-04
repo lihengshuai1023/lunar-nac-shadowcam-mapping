@@ -1,0 +1,16 @@
+{
+  "format": "split-npz",
+  "filename": "blend_300.npz",
+  "sha256": "20c09db32f1d8f8d39187095def5605f6abe9b3ffee9fa3109e6ad05cca0eee0",
+  "bytes": 2703439,
+  "parts": [
+    "case_blend_weight_300m.part01",
+    "case_blend_weight_300m.part02",
+    "case_blend_weight_300m.part03",
+    "case_blend_weight_300m.part04",
+    "case_blend_weight_300m.part05",
+    "case_blend_weight_300m.part06",
+    "case_blend_weight_300m.part07",
+    "case_blend_weight_300m.part08"
+  ]
+}

@@ -48,7 +48,7 @@ def manifest():
 
 
 def workspace_program(name):
-    return next(item["workspace_path"] for item in manifest() if item["file"] == "programs/" + name)
+    return next(item["workspace_path"] for item in manifest() if item["file"] == name)
 
 
 def digest(path):

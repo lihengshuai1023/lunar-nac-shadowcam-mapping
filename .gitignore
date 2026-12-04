@@ -18,5 +18,5 @@ __pycache__/
 *.tiff
 *.npz
 # The small reference-case mask and blend weight are intentional fixtures.
-!programs/case_rim_mask_2m.tif
-!programs/case_blend_weight_300m.npz
+!case_rim_mask_2m.tif
+!case_blend_weight_300m.npz
